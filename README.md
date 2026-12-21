@@ -5,7 +5,7 @@ Validate and type `process.env` in one call. Instead of failing on the first mis
 Zero dependencies. Ships both ESM and CommonJS, with full TypeScript types inferred from the schema.
 
 ```bash
-npm install strict-env
+npm install github:YoussefAyach01/strict-env
 ```
 
 ## Usage
