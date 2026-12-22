@@ -46,7 +46,7 @@ Every field accepts `{ default: value }` to make it optional.
 
 ## Why this exists
 
-Every one of the small backend services built this sprint ([`task-api-hardened`](https://github.com/), [`auth-service`](https://github.com/)) hand-rolled the same 15-line "read `process.env`, apply a default, throw if missing" block in their `config.ts`. This factors that out, with the added benefit of reporting _all_ config problems at once instead of playing whack-a-mole with one `undefined` at a time in production logs.
+Every one of the small backend services built this sprint ([`task-api-hardened`](https://github.com/YoussefAyach01/task-api-hardened), [`auth-service`](https://github.com/YoussefAyach01/auth-service)) hand-rolled the same 15-line "read `process.env`, apply a default, throw if missing" block in their `config.ts`. This factors that out, with the added benefit of reporting _all_ config problems at once instead of playing whack-a-mole with one `undefined` at a time in production logs.
 
 ## Tests
 
@@ -55,11 +55,6 @@ npm install
 npm test
 ```
 
-## Publishing (maintainer notes)
+## Publishing
 
-CI (`.github/workflows/ci.yml`) runs typecheck/lint/test/build on every push and PR. Pushing a `v*` tag additionally publishes to npm, gated on tests passing — this requires an `NPM_TOKEN` repo secret (an npm automation token with publish rights), which wasn't set up in this automated session since it needs an npm account:
-
-```bash
-npm version patch   # or minor/major — bumps package.json and creates a git tag
-git push --follow-tags
-```
+Not on npm: the name `strict-env` belongs to another package, so install from GitHub as shown above. The CI publish job for `v*` tags would need a different package name and an `NPM_TOKEN` secret first.
